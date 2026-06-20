@@ -1,0 +1,43 @@
+# ESP32-S3-BOX Board Configuration
+#
+# The ESP32-S3-BOX features:
+#   - ESP32-S3 @ 240MHz, 16MB Flash, 8MB PSRAM
+#   - 2.4" ST7789 TFT LCD (320x240)
+#   - ES8311 audio codec (I2S mic + speaker)
+#   - 3 physical buttons
+#   - USB-C
+
+[board]
+name = "ESP32-S3-BOX"
+chip = "esp32s3"
+flash_size = "16MB"
+psram_size = "8MB"
+
+[display]
+driver = "ST7789"
+width = 320
+height = 240
+spi_host = "SPI3_HOST"
+cs_pin = 44
+dc_pin = 4
+rst_pin = 48
+backlight_pin = 47
+
+[audio]
+codec = "ES8311"
+i2c_addr = 0x18
+i2s_port = "I2S0"
+bclk_pin = 17
+ws_pin = 16
+din_pin = 15
+dout_pin = 18
+sda_pin = 8
+scl_pin = 18
+
+[buttons]
+boot_pin = 0
+volume_up_pin = 47
+volume_down_pin = 48
+
+[storage]
+littlefs_partition = "storage"

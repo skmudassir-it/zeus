@@ -1,0 +1,16 @@
+[target.xtensa-esp32s3-none-elf]
+# Use the ESP32-S3 Xtensa target
+runner = "espflash flash --monitor"
+
+[build]
+target = "xtensa-esp32s3-none-elf"
+
+[target.riscv32imac-unknown-none-elf]
+runner = "espflash flash --monitor"
+
+[unstable]
+build-std = ["core", "alloc", "panic_abort"]
+
+[env]
+# Pass these at build time
+ESP_LOGLEVEL = "INFO"

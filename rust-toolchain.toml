@@ -1,0 +1,7 @@
+[toolchain]
+channel = "nightly"
+components = ["rust-src"]
+targets = ["xtensa-esp32s3-none-elf"]
+
+# Rust for ESP32 requires nightly for Xtensa target
+# Install: rustup toolchain install nightly --component rust-src

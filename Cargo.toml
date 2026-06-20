@@ -1,0 +1,78 @@
+[package]
+name = "zeus"
+version = "0.1.0"
+edition = "2021"
+description = "Zeus — Hermes AI Agent Runtime for ESP32-S3. Chat-as-Coding Edge Agent Framework in Rust"
+license = "MIT"
+repository = "https://github.com/skmudassir-it/zeus"
+readme = "README.md"
+keywords = ["esp32", "ai-agent", "edge-ai", "iot", "llm", "hermes"]
+categories = ["embedded", "artificial-intelligence", "network-programming"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+
+[dependencies]
+# Async runtime
+embassy-executor = { version = "0.7", features = ["task-arena-size-32768"] }
+embassy-time = { version = "0.4", features = ["generic-queue-8"] }
+embassy-net = "0.6"
+embassy-sync = "0.6"
+embassy-futures = "0.1"
+
+# Networking
+embedded-io-async = "0.6"
+edge-nal = "0.9"
+reqwless = { version = "0.13", features = ["embedded-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["alloc"] }
+
+# Cryptography & TLS
+embedded-tls = "0.2"
+sha2 = "0.10"
+hmac = "0.12"
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+
+# Storage & Config
+toml = "0.8"
+heapless = "0.8"
+embedded-storage = "0.3"
+littlefs2 = "0.6"
+
+# Display
+embedded-graphics = "0.8"
+embedded-text = "0.6"
+
+# Data structures
+hashbrown = "0.15"
+spin = "0.9"
+
+# Logging
+log = "0.4"
+defmt = { version = "0.3", optional = true }
+defmt-rtt = { version = "0.4", optional = true }
+
+# MCP Protocol
+url = { version = "2", default-features = false }
+
+[features]
+default = ["esp32s3"]
+esp32s3 = []
+esp32p4 = []
+defmt-log = ["dep:defmt", "dep:defmt-rtt"]
+board-m5stack-core-s3 = []
+board-esp32-s3-box = []
+
+[package.metadata.espflash]
+baudrate = 921600
+
+[[bin]]
+name = "zeus"
+path = "src/main.rs"

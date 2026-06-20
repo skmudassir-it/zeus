@@ -1,0 +1,52 @@
+# M5Stack CoreS3 Board Configuration
+# 
+# The M5Stack CoreS3 features:
+#   - ESP32-S3 @ 240MHz, 16MB Flash, 8MB PSRAM
+#   - 2.0" ILI9342C TFT LCD (320x240)
+#   - Capacitive touch panel (FT6336U)
+#   - MEMS microphone (SPM1423) + I2S speaker (AW88298)
+#   - 6-axis IMU (BMI270)
+#   - RTC (BM8563)
+#   - microSD slot
+#   - USB-C OTG
+
+[board]
+name = "M5Stack CoreS3"
+chip = "esp32s3"
+flash_size = "16MB"
+psram_size = "8MB"
+
+[display]
+driver = "ILI9342C"
+width = 320
+height = 240
+spi_host = "SPI2_HOST"
+cs_pin = 4
+dc_pin = 15
+rst_pin = 34
+backlight_pin = 34
+
+[touch]
+driver = "FT6336U"
+i2c_addr = 0x38
+sda_pin = 12
+scl_pin = 11
+
+[audio]
+mic_type = "i2s_mems"
+speaker_type = "i2s_amp"
+i2s_port = "I2S0"
+bclk_pin = 5
+ws_pin = 6
+din_pin = 7
+dout_pin = 8
+
+[sensors]
+imu = "BMI270"
+rtc = "BM8563"
+
+[storage]
+sd_card = true
+sd_spi_host = "SPI3_HOST"
+sd_cs_pin = 21
+littlefs_partition = "storage"
